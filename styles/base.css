@@ -1,0 +1,391 @@
+/* Reset, desk + device frame, app shell, screen transitions, chrome. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--text);
+  background: radial-gradient(1100px 700px at 28% 18%, var(--desk-glow), transparent 70%), var(--desk);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  transition: background-color var(--t-slow);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+::placeholder {
+  color: var(--text-2);
+  opacity: 1;
+}
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 16px;
+  text-align: center;
+  background: #fff;
+}
+
+/* ------------------------------------------------------------ desk + device */
+
+.desk {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px;
+}
+
+.device-holder {
+  --scale: 1;
+  flex: none;
+  width: calc(436px * var(--scale));
+  height: calc(916px * var(--scale));
+}
+
+.device {
+  width: 436px;
+  height: 916px;
+  padding: 12px;
+  border-radius: 56px;
+  background: #0f1013;
+  box-shadow:
+    0 0 0 1.5px #2c2e33,
+    inset 0 0 0 1.5px #24262b,
+    0 42px 80px rgba(10, 20, 40, 0.28),
+    0 12px 26px rgba(10, 20, 40, 0.16);
+  transform: scale(var(--scale));
+  transform-origin: top left;
+}
+
+.app {
+  --nav-space: calc(var(--nav-bottom) + var(--nav-h) + 8px);
+  --mini-space: calc(var(--mini-h) + 8px);
+  --chrome-bottom: calc(var(--nav-space) + var(--mini-space) + 8px);
+  position: relative;
+  width: 412px;
+  height: 892px;
+  border-radius: 44px;
+  /* clip, not hidden: a hidden box is still a scroll container that focus and
+     scrollIntoView can shift; a clipped one can never scroll. */
+  overflow: hidden;
+  overflow: clip;
+  background: var(--bg);
+  isolation: isolate;
+  transition: background-color var(--t-slow);
+}
+
+.app.nav-hidden {
+  --nav-space: var(--nav-bottom);
+}
+
+.app.mini-hidden {
+  --mini-space: 0px;
+}
+
+/* Real phones: the prototype is the whole screen. */
+.is-compact .desk {
+  display: block;
+  padding: 0;
+}
+
+.is-compact .device-holder {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.is-compact .device {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.is-compact .app {
+  --status-h: env(safe-area-inset-top, 0px);
+  --nav-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.is-compact .statusbar,
+.is-compact .gesture-bar,
+.is-compact .presenter {
+  display: none;
+}
+
+@media (max-width: 1039px) {
+  .presenter {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ system bars */
+
+.statusbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--status-h);
+  padding: 2px 24px 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  pointer-events: none;
+  transition: color var(--t-med);
+}
+
+.app.status-light .statusbar {
+  color: #fff;
+}
+
+.statusbar__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gesture-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 41;
+  width: 112px;
+  height: 4px;
+  margin-left: -56px;
+  border-radius: 2px;
+  background: var(--text);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ screens */
+
+.screens {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--bg);
+  transition: transform var(--t-slow) var(--ease);
+  will-change: transform;
+}
+
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-slow) var(--ease);
+}
+
+.screen--enter,
+.screen--leave {
+  transform: translate3d(100%, 0, 0);
+}
+
+.screen--behind {
+  transform: translate3d(-22%, 0, 0);
+}
+
+.screen--behind::after {
+  opacity: 0.18;
+}
+
+.screen__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--chrome-bottom);
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider-strong) transparent;
+}
+
+.page__inner {
+  padding-bottom: 8px;
+}
+
+/* ------------------------------------------------------------ chrome layer */
+
+.chrome {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+  z-index: 10;
+}
+
+.overlay-root {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.overlay-root > * {
+  pointer-events: auto;
+}
+
+.toast-root {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: var(--chrome-bottom);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  transition: bottom var(--t-slow) var(--ease);
+}
+
+.app.has-sheet .toast-root {
+  bottom: 24px;
+}
+
+/* ------------------------------------------------------------ ripple */
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple__wave {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: ripple 560ms var(--ease) forwards;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.16;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
