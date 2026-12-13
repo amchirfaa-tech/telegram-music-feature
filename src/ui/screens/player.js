@@ -97,6 +97,7 @@ export function playerScreen(app, { context }) {
   const addMemberBtn = pillButton('personAdd', 'Add member', () => openAddMembers(app, pid));
   const chatBtn = pillButton('chat', 'Group chat', () => app.openGroupChat(pid), chatBadge);
   const modeBtn = pillButton('headphones', 'Together', () => openListenMode(app, pid));
+  modeBtn.classList.add('pill-btn--mode');
   const actionsRow = h('div', { class: 'stage__actions' }, addMemberBtn, chatBtn, modeBtn);
 
   const artBox = h('div', { class: 'stage__art' });

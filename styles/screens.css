@@ -1526,7 +1526,7 @@
   padding: 12px 24px 8px;
   font-size: var(--fs-meta);
   text-align: center;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 /* ============================================================ presenter panel (desk) */
@@ -1673,4 +1673,21 @@ kbd {
   background: none;
   color: var(--text-2);
   box-shadow: inset 0 0 0 1px var(--divider-strong);
+}
+
+/* Narrow phones (under 400px): the listening-mode pill keeps its icon and
+   accessible name but drops the visible label, so all three actions fit. */
+@media (max-width: 399px) {
+  .pill-btn--mode {
+    padding: 0 10px;
+  }
+
+  .pill-btn--mode .pill-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

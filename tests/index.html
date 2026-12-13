@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unit tests, Music tab prototype</title>
+    <style>
+      body {
+        max-width: 760px;
+        margin: 32px auto;
+        padding: 0 20px;
+        font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #111;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      #summary {
+        margin: 0 0 20px;
+        color: #555;
+      }
+      #summary.is-pass {
+        color: #1a7f37;
+      }
+      #summary.is-fail {
+        color: #cf222e;
+      }
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 3px 0;
+      }
+      .ok::marker {
+        color: #1a7f37;
+      }
+      .fail {
+        color: #cf222e;
+      }
+      .ms {
+        color: #888;
+        font-size: 12px;
+      }
+      pre {
+        margin: 2px 0 6px;
+        white-space: pre-wrap;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Unit tests</h1>
+    <p id="summary" role="status">Running…</p>
+    <ol id="list"></ol>
+    <script type="module">
+      import { run } from './harness.js';
+      import './unit.test.js';
+
+      const { passed, failed, results } = await run();
+      const list = document.getElementById('list');
+      for (const r of results) {
+        const li = document.createElement('li');
+        li.className = r.ok ? 'ok' : 'fail';
+        li.textContent = `${r.ok ? 'Passed' : 'Failed'}: ${r.name} `;
+        const ms = document.createElement('span');
+        ms.className = 'ms';
+        ms.textContent = `${r.ms.toFixed(1)} ms`;
+        li.append(ms);
+        if (!r.ok) {
+          const pre = document.createElement('pre');
+          pre.textContent = r.error;
+          li.append(pre);
+        }
+        list.append(li);
+      }
+      const summary = document.getElementById('summary');
+      summary.textContent = failed ? `${failed} of ${passed + failed} tests failed.` : `All ${passed} tests passed.`;
+      summary.className = failed ? 'is-fail' : 'is-pass';
+      document.title = `${failed ? 'FAIL' : 'PASS'} ${passed}/${passed + failed}, Music tab prototype`;
+      window.__testResults = { passed, failed, results };
+    </script>
+  </body>
+</html>

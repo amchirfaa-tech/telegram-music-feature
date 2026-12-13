@@ -1,0 +1,14 @@
+{
+  "name": "telegram-music-tab-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Working prototype of a Music tab for Telegram: a library built from chats, channels, Saved Messages and the phone, plus collaborative playlists with Listening Together. Concept for a design contest; not an official Telegram app.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "test": "node tests/node-runner.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

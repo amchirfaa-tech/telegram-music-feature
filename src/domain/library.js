@@ -493,7 +493,7 @@ export function createActions(store) {
       set((s) => {
         const p = s.playlists[pid];
         if (!p) return s;
-        added = userIds.filter((id) => !p.memberIds.includes(id) && s.users[id]);
+        added = [...new Set(userIds)].filter((id) => !p.memberIds.includes(id) && s.users[id]);
         if (!added.length) return s;
         let out = { ...s, playlists: { ...s.playlists, [pid]: { ...p, memberIds: [...p.memberIds, ...added] } } };
         if (p.groupId && s.chats[p.groupId]) {

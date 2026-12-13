@@ -1,10 +1,12 @@
 /*
   Design tokens: Telegram Android (2025 floating navigation) look, day and night.
-  Contrast notes (WCAG AA):
-    --text-2 on --surface: day 5.0:1, night 5.2:1
-    --accent-text on --surface: day 5.3:1, night 7.0:1
-    white on --accent-strong (filled buttons, badges): day 4.9:1, night 4.7:1
-    --accent (icons, indicators, non-text 3:1): day 3.7:1, night 6.5:1
+  Contrast (WCAG 2.2 AA, computed):
+    --text-2 on --surface: day 5.2:1, night 5.2:1; on --bg: day 4.6:1, night 6.4:1
+    --accent-text on --surface: day 5.1:1, night 7.7:1
+    white on --accent-strong (filled buttons, badges): day 4.8:1, night 4.6:1
+    --online-text on --surface: day 5.4:1, night 10:1
+    --text-3 (unchecked controls, chevrons) on --surface: day 3.4:1, night 4.1:1 (non-text, 3:1 or more)
+    --accent is for icons and indicators only (non-text, 3:1 or more).
 */
 
 :root {
@@ -50,7 +52,7 @@
   --surface-3: #e6e8ee;
   --text: #000000;
   --text-2: #6d6d72;
-  --text-3: #a2a2a8;
+  --text-3: #8a8a8f;
   --divider: rgba(60, 60, 67, 0.12);
   --divider-strong: rgba(60, 60, 67, 0.26);
   --accent: #2a86dd;
@@ -61,7 +63,7 @@
   --nav-cut: #e3effa;
   --danger: #d93a3f;
   --online: #3ec155;
-  --online-text: #2a8a3b;
+  --online-text: #1f7a34;
   --switch-off: #c7c7cc;
   --scrim: rgba(0, 0, 0, 0.36);
   --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 1px rgba(16, 24, 40, 0.04);
@@ -91,7 +93,7 @@
   --surface-3: #3a3a3c;
   --text: #ffffff;
   --text-2: #8e8e93;
-  --text-3: #636366;
+  --text-3: #7c7c80;
   --divider: rgba(255, 255, 255, 0.1);
   --divider-strong: rgba(255, 255, 255, 0.2);
   --accent: #4da3f5;
