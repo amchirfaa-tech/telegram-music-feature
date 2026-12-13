@@ -2,6 +2,8 @@
 
 A design proposal for Telegram, built as working code. Telegram already carries a lot of people's music in channels, groups and Saved Messages, so this adds a **Music** tab that turns those files into a real library. It also adds **collaborative playlists**: friends add songs together, listen in sync, and can talk in an optional linked group chat.
 
+Try it live at [amchirfaa-tech.github.io/telegram-music-feature](https://amchirfaa-tech.github.io/telegram-music-feature/). It works best in a desktop browser, where the demo panel sits beside the phone. On a phone it fills the screen.
+
 > Concept for a design contest entry. Not an official Telegram app. All people, chats, channels and songs are fictional, and every song is generated live in the browser, so nothing copyrighted ships with the prototype.
 
 ## What it shows
@@ -59,6 +61,7 @@ URL options, handy for scripted takes:
 
 36 unit tests cover the logic a Telegram client would port: playlist ordering, Listening Together sync math, search, ID3 import, the song generator, the library actions and formatting.
 
+- Online: open the [live test page](https://amchirfaa-tech.github.io/telegram-music-feature/tests/)
 - In a browser: serve the folder and open http://localhost:5173/tests/
 - In Node 18+: `npm test`
 
